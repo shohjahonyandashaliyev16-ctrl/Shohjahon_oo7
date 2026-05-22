@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-outfit), sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-purple: var(--neon-purple);
+  --color-neon-green: var(--neon-green);
+  
+  --color-glass-bg: var(--glass-bg);
+  --color-glass-border: var(--glass-border);
+  --color-dark-card: var(--dark-card);
+  --color-dark-bg: var(--dark-bg);
+}
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-purple: #bd00ff;
+  --neon-green: #00ff87;
+  --glass-bg: rgba(10, 10, 15, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --dark-card: #0c0c0e;
+  --dark-bg: #030305;
+  --background: #030305;
+  --foreground: #f4f4f7;
+  --glow-rgb: 0, 240, 255;
+  --grid-dots-color: rgba(255, 255, 255, 0.05);
+  --radial-glow: radial-gradient(circle at 50% 50%, rgba(189, 0, 255, 0.15), rgba(0, 240, 255, 0.05) 50%, transparent 100%);
+}
+
+html[data-mood="cyber"] {
+  --neon-cyan: #00f0ff;
+  --neon-purple: #bd00ff;
+  --neon-green: #00ff87;
+  --glass-bg: rgba(10, 10, 15, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --dark-card: #0c0c0e;
+  --dark-bg: #030305;
+  --background: #030305;
+  --foreground: #f4f4f7;
+  --glow-rgb: 0, 240, 255;
+  --grid-dots-color: rgba(255, 255, 255, 0.05);
+  --radial-glow: radial-gradient(circle at 50% 50%, rgba(189, 0, 255, 0.15), rgba(0, 240, 255, 0.05) 50%, transparent 100%);
+}
+
+html[data-mood="crimson"] {
+  --neon-cyan: #ff003c; /* Crimson primary red */
+  --neon-purple: #ff6a00; /* Amber orange secondary */
+  --neon-green: #ff0055; /* Neon rose */
+  --glass-bg: rgba(18, 4, 6, 0.65);
+  --glass-border: rgba(255, 0, 60, 0.1);
+  --dark-card: #150608;
+  --dark-bg: #0a0204;
+  --background: #0a0204;
+  --foreground: #fde8eb;
+  --glow-rgb: 255, 0, 60;
+  --grid-dots-color: rgba(255, 0, 60, 0.06);
+  --radial-glow: radial-gradient(circle at 50% 50%, rgba(255, 0, 60, 0.2), rgba(255, 106, 0, 0.06) 50%, transparent 100%);
+}
+
+html[data-mood="glass"] {
+  --neon-cyan: #ffffff; /* Silver white primary */
+  --neon-purple: #8e8e9f; /* Slate secondary */
+  --neon-green: #d1d1d6; /* Light gray */
+  --glass-bg: rgba(20, 20, 25, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --dark-card: #0e0e11;
+  --dark-bg: #09090b;
+  --background: #09090b;
+  --foreground: #f4f4f7;
+  --glow-rgb: 255, 255, 255;
+  --grid-dots-color: rgba(255, 255, 255, 0.03);
+  --radial-glow: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08), rgba(142, 142, 159, 0.04) 50%, transparent 100%);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-outfit), sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Custom Scrollbar for Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+  transition: background-color 0.5s ease;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Glow Card Animation */
+.glow-card {
+  position: relative;
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, background-color 0.5s ease;
+}
+
+.glow-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+    rgba(var(--glow-rgb), 0.08),
+    transparent 40%
+  );
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.glow-card:hover {
+  border-color: rgba(var(--glow-rgb), 0.3);
+}
+
+/* Dots and Grids */
+.bg-grid-dots {
+  background-image: radial-gradient(var(--grid-dots-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+  transition: background-image 0.5s ease;
+}
+
+.bg-radial-gradient-glow {
+  background: var(--radial-glow);
+  transition: background 0.5s ease;
+}
+
+/* Custom Cursor Hide default */
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a, button, [role="button"], select, input, textarea {
+    cursor: none;
+  }
+}
